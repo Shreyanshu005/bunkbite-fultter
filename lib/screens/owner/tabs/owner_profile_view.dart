@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/owner_provider.dart';
 import '../../launch_screen.dart';
+import '../bill_generator_screen.dart';
 import '../settings/owner_canteen_settings_view.dart';
 import '../tabs/analytics_view.dart';
 
@@ -138,6 +139,19 @@ class _OwnerProfileViewState extends ConsumerState<OwnerProfileView> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const AnalyticsView()),
+                );
+              },
+            ),
+            _buildMenuOption(
+              context,
+              icon: Icons.receipt_long,
+              title: 'Bill Generator',
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const BillGeneratorScreen(),
+                  ),
                 );
               },
             ),
